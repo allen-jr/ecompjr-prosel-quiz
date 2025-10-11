@@ -25,12 +25,10 @@ function TelaInicial() {
     if (currentScreen === 'quiz') {
         return (
             <Quiz 
-                quizConfig={{
-                    questions: numberOfQuestions,
-                    category: category,
-                    difficulty: difficulty,
-                    type: type
-                }}
+                questions={numberOfQuestions}
+                category={category}
+                difficulty={difficulty}
+                type={type}
                 onBack={() => setCurrentScreen('inicial')}
             />
         )

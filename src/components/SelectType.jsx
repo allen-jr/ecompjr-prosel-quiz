@@ -20,8 +20,8 @@ function SelectType({ onTypeChange, notValid }) {
                 className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
             >
                 <option value="" disabled>Selecione</option>
-                <option value="multipleChoice">Multipla Escolha</option>
-                <option value="trueOrFalse">Verdadeiro ou Falso</option>
+                <option value="multiple">Multipla Escolha</option>
+                <option value="boolean">Verdadeiro ou Falso</option>
             </select>
         </div>
     )
