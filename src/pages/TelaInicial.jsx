@@ -24,6 +24,10 @@ function TelaInicial() {
     }
 
     const handleBackFromQuiz = () => {
+        setNumberOfQuestions('')
+        setCategory('')
+        setDifficulty('')
+        setType('')
         setNotValid(false)
         setCurrentScreen('inicial')
     }
