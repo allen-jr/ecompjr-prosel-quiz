@@ -10,14 +10,14 @@ function NumberOfQuestions({ onQuestionChange, notValid }) {
     }
     return (
         <div>
-            <label className="">
+            <label className="font-semibold text-sm">
                 Número de Questões
             </label>
             <input 
                 type="number"
                 value={numberOfQuestions}
                 onChange={handleChange}
-                className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
+                className={`w-full px-2 py-2 border-2 rounded-lg ${notValid ? "border-red-500" : "border-black"}`}
                 placeholder="Ex: 10"
             />
         </div>

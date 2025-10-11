@@ -11,13 +11,13 @@ function SelectType({ onTypeChange, notValid }) {
 
     return (
         <div>
-            <label className="">
+            <label className="font-semibold text-sm">
                 Tipo
             </label>
             <select 
                 value={selectedType}
                 onChange={handleChange}
-                className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
+                className={`w-full px-2 py-2 border-2 rounded-lg ${notValid ? "border-red-500" : "border-black"}`}
             >
                 <option value="" disabled>Selecione</option>
                 <option value="multiple">Multipla Escolha</option>
