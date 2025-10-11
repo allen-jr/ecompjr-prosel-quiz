@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function NumberOfQuestions({ onQuestionChange }) {
+function NumberOfQuestions({ onQuestionChange, notValid }) {
     const [numberOfQuestions, setNumberOfQuestions] = useState('')
 
     const handleChange = (e) => {
@@ -17,7 +17,8 @@ function NumberOfQuestions({ onQuestionChange }) {
                 type="number"
                 value={numberOfQuestions}
                 onChange={handleChange}
-                className=""
+                className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
+                placeholder="Ex: 10"
             />
         </div>
     )

@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function SelectType({ onTypeChange }) {
+function SelectType({ onTypeChange, notValid }) {
     const [selectedType, setSelectedType] = useState('')
     
     const handleChange = (e) => {
@@ -17,9 +17,11 @@ function SelectType({ onTypeChange }) {
             <select 
                 value={selectedType}
                 onChange={handleChange}
-                className=""
+                className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
             >
-                <option value=""></option>
+                <option value="" disabled>Selecione</option>
+                <option value="multipleChoice">Multipla Escolha</option>
+                <option value="trueOrFalse">Verdadeiro ou Falso</option>
             </select>
         </div>
     )

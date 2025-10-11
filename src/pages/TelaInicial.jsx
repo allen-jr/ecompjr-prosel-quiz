@@ -11,16 +11,14 @@ function TelaInicial() {
     const [difficulty, setDifficulty] = useState('')
     const [type, setType] = useState('')
     const [currentScreen, setCurrentScreen] = useState('inicial')
+    const [notValid, setNotValid] = useState(false)
 
     const handleStartQuiz = () => {
-        const quizConfig = {
-            questions: numberOfQuestions,
-            category: category,
-            difficulty: difficulty,
-            type: type
+        if (!numberOfQuestions || numberOfQuestions.trim() === '' || !category || category.trim() === '' || !difficulty || difficulty.trim() === '' || !type || type.trim() === '') {
+            setNotValid(true)
+            return
         }
 
-        console.log('Quiz Config:', quizConfig)
         setCurrentScreen('quiz')
     }
 
@@ -42,10 +40,22 @@ function TelaInicial() {
         <div className="">
             <h1 className="">Quiz</h1>
             <div className="">
-                <NumberOfQuestions onQuestionChange={setNumberOfQuestions} />
-                <SelectCategory onCategoryChange={setCategory} />
-                <SelectDifficulty onDifficultyChange={setDifficulty} />
-                <SelectType onTypeChange={setType} />
+                <NumberOfQuestions 
+                    onQuestionChange={setNumberOfQuestions} 
+                    notValid={notValid && !numberOfQuestions}
+                />
+                <SelectCategory 
+                    onCategoryChange={setCategory} 
+                    notValid={notValid && !category}
+                />
+                <SelectDifficulty 
+                    onDifficultyChange={setDifficulty}
+                    notValid={notValid && !difficulty}
+                />
+                <SelectType
+                    onTypeChange={setType}
+                    notValid={notValid && !type}
+                />
                 <button
                     onClick={handleStartQuiz}
                     className=""

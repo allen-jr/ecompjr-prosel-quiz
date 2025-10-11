@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function SelectDifficulty({ onDifficultyChange }) {
+function SelectDifficulty({ onDifficultyChange, notValid }) {
     const [selectedDifficulty, setSelectedDifficulty] = useState('')
     
     const handleChange = (e) => {
@@ -17,9 +17,12 @@ function SelectDifficulty({ onDifficultyChange }) {
             <select 
                 value={selectedDifficulty}
                 onChange={handleChange}
-                className=""
+                className={`border-2 ${notValid ? "border-red-500" : "border-gray-500"}`}
             >
-                <option value=""></option>
+                <option value="" disabled>Selecione</option>
+                <option value="easy">Fácil</option>
+                <option value="medium">Médio</option>
+                <option value="hard">Difícil</option>
             </select>
         </div>
     )
