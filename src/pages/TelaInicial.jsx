@@ -23,6 +23,11 @@ function TelaInicial() {
         setCurrentScreen('quiz')
     }
 
+    const handleBackFromQuiz = () => {
+        setNotValid(false)
+        setCurrentScreen('inicial')
+    }
+
     if (currentScreen === 'quiz') {
         return (
             <Quiz 
@@ -30,7 +35,7 @@ function TelaInicial() {
                 category={category}
                 difficulty={difficulty}
                 type={type}
-                onBack={() => setCurrentScreen('inicial')}
+                onBack={handleBackFromQuiz}
             />
         )
     }
