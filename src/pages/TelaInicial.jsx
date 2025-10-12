@@ -12,17 +12,16 @@ function TelaInicial() {
     const [type, setType] = useState('')
     const [currentScreen, setCurrentScreen] = useState('inicial')
     const [isEmpty, setIsEmpty] = useState(false)
-
+    // Função que verifica se os campos estão vazios, se não, inicia o quiz
     const handleStartQuiz = () => {
         if (!numberOfQuestions || !category || !difficulty || !type) {
             setIsEmpty(true)
             alert("Preencha Todos Os Campos!")
-            return
+        } else {
+            setCurrentScreen('quiz')
         }
-
-        setCurrentScreen('quiz')
     }
-
+    // Zera os dados quando o usuário retorna a tela inicial
     const handleBackFromQuiz = () => {
         setNumberOfQuestions('')
         setCategory('')
@@ -31,7 +30,7 @@ function TelaInicial() {
         setIsEmpty(false)
         setCurrentScreen('inicial')
     }
-
+    // Inicia o quiz após a verificação dos campos
     if (currentScreen === 'quiz') {
         return (
             <Quiz 
@@ -43,7 +42,7 @@ function TelaInicial() {
             />
         )
     }
-
+    // Retorno da tela principal
     return (
         <div className="bg-blue-600 flex flex-col gap-4 items-center justify-center min-h-screen p-4">
             <h1 className="font-bold text-2xl md:text-4xl text-white text-center">Quiz</h1>

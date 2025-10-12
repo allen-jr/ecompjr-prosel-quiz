@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Resultado from "./Resultado";
 
 function Quiz({ questions, category, difficulty, type, onBack }) {
   const [questionsData, setQuestionsData] = useState([]);
@@ -7,7 +8,7 @@ function Quiz({ questions, category, difficulty, type, onBack }) {
   const [rightAnswer, setRightAnswer] = useState(0);
   const [loading, setLoading] = useState(true);
   const [selectedAnswer, setSelectedAnswer] = useState("");
-  const [showResult, setShowResult] = useState(false);
+  const [quizFinished, setQuizFinished] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -61,16 +62,16 @@ function Quiz({ questions, category, difficulty, type, onBack }) {
       setRightAnswer((prev) => prev + 1);
     }
   };
-  // Função chamada quando o usuário clica em próxima questão, verifica se ainda existem questões, se não, mostra a tela de resultado
+  // Função chamada quando o usuário clica em próxima questão, verifica se ainda existem questões
   const handleNextQuestion = () => {
     if (currentQuestion + 1 < questionsData.length) {
       setCurrentQuestion((prev) => prev + 1);
       setSelectedAnswer("");
     } else {
-      setShowResult(true);
+      setQuizFinished(true);
     }
   };
-  // Tela de carregamento, mostrada quando as questões estão sendo buscadas na API
+  // Retorna a mensagem de carregamento quando as questões estão sendo buscadas
   if (loading) return (
     <div className="bg-blue-600 flex flex-col gap-4 items-center justify-center min-h-screen p-4">
       <div className="bg-white p-6 md:p-8 rounded-lg w-full max-w-md mx-auto">
@@ -78,7 +79,7 @@ function Quiz({ questions, category, difficulty, type, onBack }) {
       </div>
     </div>
   );
-  // Tela de erro, mostrada quando ocorre algum erro na busca
+  // Retorna a mensagem de erro, caso exista
   if (error) return (
     <div className="bg-blue-600 flex flex-col gap-4 items-center justify-center min-h-screen p-4">
       <div className="bg-white p-6 md:p-8 rounded-lg space-y-4 w-full max-w-md mx-auto">
@@ -92,23 +93,13 @@ function Quiz({ questions, category, difficulty, type, onBack }) {
       </div>
     </div>
   );
-  // Tela de resultado, mostrada quando o usuário termina de responder todas as questões
-  if (showResult) return (
-    <div className="bg-blue-600 flex flex-col gap-4 items-center justify-center min-h-screen p-4">
-      <div className="bg-white p-6 md:p-8 rounded-lg space-y-4 w-full max-w-md mx-auto">
-        <p className="text-center text-lg">Você acertou {rightAnswer} de {questionsData.length}!</p>
-        <button 
-          onClick={onBack}
-          className="cursor-pointer font-semibold w-full px-2 py-2 rounded-lg"
-        >
-          Voltar
-        </button>
-      </div>
-    </div>
+  // Chama a tela de resultado após a finalização do quiz
+  if (quizFinished) return (
+    <Resultado rightAnswer={rightAnswer} totalQuestions={questionsData.length} onBack={onBack} />
   );
   // Obtem os dados da pergunta atual
   const currentQuestionData = questionsData[currentQuestion];
-  // Tela principal, onde são mostradas as questões
+  // Retorno das questões
   return (
     <div className="bg-blue-600 flex flex-col gap-4 items-center justify-center min-h-screen p-4">
       <div className="bg-white p-6 md:p-8 rounded-lg space-y-4 w-full max-w-2xl mx-auto">
