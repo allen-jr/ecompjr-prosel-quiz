@@ -11,11 +11,11 @@ function TelaInicial() {
     const [difficulty, setDifficulty] = useState('')
     const [type, setType] = useState('')
     const [currentScreen, setCurrentScreen] = useState('inicial')
-    const [notValid, setNotValid] = useState(false)
+    const [isEmpty, setIsEmpty] = useState(false)
 
     const handleStartQuiz = () => {
         if (!numberOfQuestions || !category || !difficulty || !type) {
-            setNotValid(true)
+            setIsEmpty(true)
             alert("Preencha Todos Os Campos!")
             return
         }
@@ -28,7 +28,7 @@ function TelaInicial() {
         setCategory('')
         setDifficulty('')
         setType('')
-        setNotValid(false)
+        setIsEmpty(false)
         setCurrentScreen('inicial')
     }
 
@@ -50,19 +50,19 @@ function TelaInicial() {
             <div className="bg-white p-6 md:p-8 rounded-lg space-y-4 w-full max-w-md">
                 <NumberOfQuestions 
                     onQuestionChange={setNumberOfQuestions} 
-                    notValid={notValid && !numberOfQuestions}
+                    isEmpty={isEmpty && !numberOfQuestions}
                 />
                 <SelectCategory 
                     onCategoryChange={setCategory} 
-                    notValid={notValid && !category}
+                    isEmpty={isEmpty && !category}
                 />
                 <SelectDifficulty 
                     onDifficultyChange={setDifficulty}
-                    notValid={notValid && !difficulty}
+                    isEmpty={isEmpty && !difficulty}
                 />
                 <SelectType
                     onTypeChange={setType}
-                    notValid={notValid && !type}
+                    isEmpty={isEmpty && !type}
                 />
                 <button
                     onClick={handleStartQuiz}

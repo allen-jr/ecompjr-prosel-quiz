@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function SelectCategory({ onCategoryChange, notValid }) {
+function SelectCategory({ onCategoryChange, isEmpty }) {
     const [selectedCategory, setSelectedCategory] = useState('')
     
     const handleChange = (e) => {
@@ -17,7 +17,7 @@ function SelectCategory({ onCategoryChange, notValid }) {
             <select
                 value={selectedCategory}
                 onChange={handleChange}
-                className={`w-full px-2 py-2 border-2 rounded-lg ${notValid ? "border-red-500" : "border-black"}`}
+                className={`w-full px-2 py-2 border rounded-lg ${isEmpty ? "border-red-600" : ""}`}
             >
                 <option value="" disabled>Selecione</option>
                 <option value="9">Conhecimentos Gerais</option>
